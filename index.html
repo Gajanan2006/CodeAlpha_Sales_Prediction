@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Prediction Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Sales Prediction <span class="highlight">Engine</span></h1>
+            <p>Optimize your advertising budget with our advanced machine learning model.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="glass-card input-section">
+                <h2>Campaign Inputs</h2>
+                <form id="prediction-form">
+                    <div class="input-group">
+                        <label for="tv">TV Advertising ($k)</label>
+                        <input type="number" id="tv" name="TV" step="0.1" placeholder="e.g. 230.1" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="radio">Radio Advertising ($k)</label>
+                        <input type="number" id="radio" name="Radio" step="0.1" placeholder="e.g. 37.8" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="newspaper">Newspaper Advertising ($k)</label>
+                        <input type="number" id="newspaper" name="Newspaper" step="0.1" placeholder="e.g. 69.2" required>
+                    </div>
+                    <button type="submit" class="btn-predict" id="submit-btn">
+                        <span class="btn-text">Predict Sales</span>
+                        <div class="loader" id="btn-loader" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="glass-card result-section" id="result-card" style="display: none;">
+                <h2>Predicted Sales</h2>
+                <div class="prediction-value">
+                    $<span id="pred-val">0.00</span>k
+                </div>
+                <p class="subtitle">Estimated Return on Investment</p>
+                <div class="image-container">
+                    <img src="/images/sales_prediction.png" alt="Sales Prediction Model" class="project-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="graphs-section" id="graphs-section" style="display: none;">
+            <div class="glass-card graph-card">
+                <div id="graph1" class="plotly-graph"></div>
+            </div>
+            <div class="glass-card graph-card">
+                <div id="graph2" class="plotly-graph"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
